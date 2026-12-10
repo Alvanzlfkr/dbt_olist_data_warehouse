@@ -1,0 +1,8 @@
+
+target/
+dbt_packages/
+logs/
+.env
+
+# Credentials
+profiles.yml

@@ -1,0 +1,12 @@
+dbt_class:
+  target: dev
+  outputs:
+    dev:
+      type: postgres
+      host: localhost
+      user: postgres
+      password: YOUR_PASSWORD
+      port: 5432
+      dbname: YOUR_DATABASE
+      schema: analytics
+      threads: 4
