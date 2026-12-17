@@ -1,0 +1,52 @@
+version: 2
+
+sources:
+  - name: raw
+    description: "Raw Olist dataset"
+    schema: raw
+
+    tables:
+      - name: orders
+      - name: order_items
+      - name: products
+      - name: customers
+      - name: sellers
+      - name: order_payments
+
+models:
+  - name: stg_customers
+    description: "Staging models for the Olist customers"
+    columns:
+      - name: customer_id
+        description: "Primary Key"
+        data_tests:
+          - not_null
+          - unique
+
+  - name: stg_orders
+    description: "One cleaned row per order, including order_statis and timestamps."
+    columns:
+      - name: order_id
+        data_tests:
+          - not_null
+          - unique
+
+  - name: stg_order_items
+    description: "One cleaned row per order item"
+
+  - name: stg_order_payments
+    description: "One cleaned row per order payment"
+
+    columns:
+      - name: payment_type
+        description: "Payment type used for the order"
+        data_tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values:
+                  - credit_card
+                  - boleto
+                  - voucher
+                  - debit_card
+                  - not_defined

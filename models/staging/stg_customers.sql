@@ -5,8 +5,8 @@ WITH sources AS (
 
 SELECT
     customer_id,
-    TRIM(customer_unique_id) AS customer_unique_id,
-    CAST(TRIM(customer_zip_code_prefix) AS INTEGER) AS customer_zip_code_prefix,
-    LOWER(TRIM(customer_city)) AS customer_city,
-    UPPER(TRIM(customer_state)) AS customer_state
+    customer_unique_id,
+    customer_zip_code_prefix,
+    customer_city as city,
+    customer_state as state
 FROM sources

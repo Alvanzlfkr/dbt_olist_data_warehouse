@@ -6,16 +6,10 @@ WITH source AS (
 SELECT
     order_id,
     customer_id,
-    LOWER(TRIM(order_status)) AS order_status,
-    CAST(order_purchase_timestamp AS TIMESTAMP)
-        AS order_purchase_timestamp,
-    CAST(NULLIF(order_approved_at, '') AS TIMESTAMP)
-        AS order_approved_at,
-    CAST(NULLIF(order_delivered_carrier_date, '') AS TIMESTAMP)
-        AS order_delivered_carrier_date,
-    CAST(NULLIF(order_delivered_customer_date, '') AS TIMESTAMP)
-        AS order_delivered_customer_date,
-    CAST(NULLIF(order_estimated_delivery_date, '') AS TIMESTAMP)
-        AS order_estimated_delivery_date
-
+    order_status,
+    order_purchase_timestamp as purchase_at,
+    order_approved_at as approved_at,
+    order_delivered_carrier_date as carrier_delivered_at,
+    order_delivered_customer_date as customer_delivered_at,
+    order_estimated_delivery_date as estimated_delivery_at
 FROM source

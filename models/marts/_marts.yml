@@ -1,0 +1,64 @@
+version: 2
+
+models:
+  - name: dim_customers
+    description: >
+      Dimension table yang menyimpan informasi pelanggan
+      untuk kebutuhan analisis e-commerce Olist.
+
+    columns:
+      - name: customer_id
+        description: "Unique identifier untuk setiap record customer."
+        data_tests:
+          - not_null
+          - unique
+
+      - name: customer_unique_id
+        description: "Identifier unik pelanggan secara bisnis."
+
+      - name: city
+        description: "Kota tempat pelanggan berada."
+
+      - name: state
+        description: "Negara bagian atau provinsi pelanggan."
+
+  - name: fct_orders
+    description: >
+      Fact table yang menyimpan informasi pesanan Olist.
+      Satu baris merepresentasikan satu order.
+
+    columns:
+      - name: order_id
+        description: "Unique identifier untuk setiap pesanan."
+        data_tests:
+          - not_null
+          - unique
+
+      - name: purchase_at
+        description: "Waktu ketika pesanan dibuat."
+        data_tests:
+          - not_null
+
+      - name: customer_id
+        description: "Foreign key yang menghubungkan pesanan dengan pelanggan."
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('dim_customers')
+                field: customer_id
+
+      - name: order_status
+        description: "Status pesanan."
+        data_tests:
+          - accepted_values:
+              arguments:
+                values:
+                  - delivered
+                  - shipped
+                  - canceled
+                  - unavailable
+                  - invoiced
+                  - processing
+                  - created
+                  - approved

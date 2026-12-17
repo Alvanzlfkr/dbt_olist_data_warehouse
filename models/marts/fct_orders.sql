@@ -1,3 +1,10 @@
+{{
+    config(
+        materialized='incremental',
+        unique_key='order_id'
+    )
+}}
+
 WITH orders AS (
 
     SELECT *
@@ -9,9 +16,21 @@ SELECT
     order_id,
     customer_id,
     order_status,
-    order_purchase_timestamp,
-    order_approved_at,
-    order_delivered_carrier_date,
-    order_delivered_customer_date,
-    order_estimated_delivery_date
+    purchase_at,
+    approved_at,
+    carrier_delivered_at,
+    customer_delivered_at,
+    estimated_delivery_at
+
 FROM orders
+
+WHERE purchase_at >= '{{ var("start_date") }}'
+
+{% if is_incremental() %}
+
+    AND purchase_at > (
+        SELECT MAX(target.purchase_at)
+        FROM {{ this }} AS target
+    )
+
+{% endif %}
